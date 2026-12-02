@@ -393,6 +393,47 @@ Learned how to identify SMB-related ports and Samba services using Nmap service 
 
 ![SMB Service Scan](screenshots/smb-service-scan.png)
 
+## Practical Exercise 11: Operating System Detection
+
+**Objective:** Attempt to identify the operating system running on the Metasploitable 2 target using Nmap.
+
+**Target IP:** `192.168.56.104`
+
+**Command Used:**
+```bash
+sudo nmap -O 192.168.56.104
+```
+
+**Results:**
+- The target host was up.
+- Nmap identified several open services, including FTP, SSH, Telnet, HTTP, SMB, MySQL and PostgreSQL.
+- Nmap attempted to identify the operating system.
+- The scan returned possible guesses involving VirtualBox, QEMU and other devices.
+- No exact operating system match was found.
+
+**Security Finding:**
+
+Nmap could not confidently identify the operating system because it could not find at least one open port and one closed port for reliable OS detection.
+
+The operating system guesses were therefore inconclusive and should not be treated as confirmed results.
+
+**Recommendation:**
+- Verify the operating system using additional information from the target machine.
+- Ensure the scan environment allows reliable OS fingerprinting.
+- Do not treat estimated scanner results as confirmed facts.
+
+**Analysis:**
+
+This exercise demonstrated how Nmap attempts to identify operating systems through network fingerprinting. Although the target was reachable and several services were detected, the OS detection result was unreliable because the scan conditions were not ideal.
+
+**Learning Outcome:**
+
+Learned how to perform operating system detection with Nmap and understand why scan results sometimes require further verification.
+
+**Screenshot Evidence:**
+
+![OS Detection Scan](screenshots/os-detection-scan.png)
+
 ## Security and Authorization
 All scanning activities will be conducted against systems I own or have explicit permission to test.
 
