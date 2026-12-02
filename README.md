@@ -434,6 +434,59 @@ Learned how to perform operating system detection with Nmap and understand why s
 
 ![OS Detection Scan](screenshots/os-detection-scan.png)
 
+## Practical Exercise 12: Final Nmap Security Assessment
+
+**Objective:** Perform a final security assessment of the Metasploitable 2 lab machine using Nmap to identify open ports, service versions, and possible security weaknesses.
+
+**Target IP:** `192.168.56.104`
+
+**Command Used:**
+```bash
+sudo nmap -sC -sV 192.168.56.104
+```
+
+### Key Results
+- The target machine was online.
+- Nmap identified 22 open TCP ports and 978 filtered ports.
+- Services included FTP, SSH, Telnet, SMTP, DNS, HTTP, SMB, MySQL, PostgreSQL, VNC and others.
+- Anonymous FTP login was allowed.
+- SMTP supported the outdated SSLv2 protocol.
+- SMB message signing was reported as disabled.
+- Port 1524 exposed a Metasploitable root shell.
+- Several services were running old software versions.
+
+### Important Security Findings
+
+1. **Port 1524 – Exposed root shell:** A critical risk in this intentionally vulnerable lab environment.
+2. **Port 21 – Anonymous FTP:** Anonymous login was permitted.
+3. **Port 23 – Telnet:** An insecure remote access protocol.
+4. **SMTP – SSLv2 support:** An outdated encryption protocol.
+5. **SMB – Message signing disabled:** A configuration weakness that requires review.
+6. **Old service versions:** These require further vulnerability checks.
+
+### Security Recommendations
+- Disable unnecessary services.
+- Restrict or disable anonymous FTP access.
+- Replace Telnet with secure SSH access.
+- Disable SSLv2 and use modern TLS.
+- Enable SMB message signing where appropriate.
+- Restrict access to database and NFS services.
+- Keep software updated and monitor network activity.
+
+### Analysis
+The final scan provided a broader view of the target machine's attack surface. It revealed several security weaknesses and exposed services that could increase security risks. These findings relate to the deliberately vulnerable Metasploitable 2 lab. Identifying an old service version does not automatically prove that it is exploitable; further investigation would be required.
+
+### Learning Outcome
+I learned how to combine Nmap service detection and default scripts to identify network services, investigate security weaknesses, and recommend defensive measures.
+
+### Screenshot Evidence
+
+![Final Nmap Assessment 1](screenshots/final-nmap-assessment-1.png)
+
+![Final Nmap Assessment 2](screenshots/final-nmap-assessment-2.png)
+
+![Final Nmap Assessment 3](screenshots/final-nmap-assessment-3.png)
+
 ## Security and Authorization
 All scanning activities will be conducted against systems I own or have explicit permission to test.
 
