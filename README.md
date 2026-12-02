@@ -29,6 +29,14 @@ The goal is to understand network reconnaissance, host discovery, port scanning,
 - Basic security recommendations
 - Technical documentation and reporting
 
+## Tools and Technologies
+
+- **Kali Linux:** Operating system used to perform network scans.
+- **Nmap:** Tool used for host discovery, port scanning, and service detection.
+- **Metasploitable 2:** Deliberately vulnerable virtual machine used as the target.
+- **Oracle VirtualBox:** Used to run the virtual lab environment.
+- **GitHub:** Used to document and showcase project findings.
+
 ## Practical Exercises
 1. Basic Nmap scanning
 2. Localhost scanning
