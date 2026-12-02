@@ -309,6 +309,50 @@ Learned how to identify database services and software versions using Nmap and r
 
 ![MySQL Service Scan](screenshots/mysql-service-scan.png)
 
+## Practical Exercise 9: SSH Service Investigation
+
+**Objective:** Identify the SSH service and software version running on the Metasploitable 2 machine.
+
+**Target IP:** `192.168.56.104`
+
+**Command Used:**
+```bash
+nmap -p 22 -sV 192.168.56.104
+```
+
+**Results:**
+- Port 22 was open.
+- The detected service was SSH.
+- The identified software was OpenSSH 4.7p1 Debian 8ubuntu1.
+- SSH protocol version 2.0 was detected.
+- The target operating system was identified as Linux.
+
+**Security Finding:**
+
+The detected OpenSSH version is old and should be reviewed for known security vulnerabilities. Weak authentication and unrestricted remote access may also expose SSH services to security risks.
+
+**Recommendation:**
+
+- Upgrade outdated SSH software.
+- Enforce strong authentication.
+- Restrict remote access to trusted systems.
+- Monitor failed login attempts.
+- Disable unnecessary remote access.
+
+**Analysis:**
+
+The scan confirmed that SSH was accessible on port 22. Identifying the SSH software and version helps a security analyst assess the remote-access service and investigate potential weaknesses.
+
+An outdated version alone does not confirm that the system is vulnerable.
+
+**Learning Outcome:**
+
+Learned how to identify SSH services and software versions using Nmap and recognise potential remote-access security risks.
+
+**Screenshot Evidence:**
+
+![SSH Service Scan](screenshots/ssh-service-scan.png)
+
 ## Security and Authorization
 All scanning activities will be conducted against systems I own or have explicit permission to test.
 
