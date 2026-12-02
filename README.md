@@ -53,6 +53,64 @@ I learned how to perform a basic Nmap scan, identify an active host, and underst
 ### Screenshot Evidence
 ![Nmap Localhost Scan](screenshots/localhost-scan.png)
 
+## Practical Exercise 2: Basic Port Scanning
+
+**Objective:** Identify open ports on the Metasploitable 2 virtual machine.
+
+**Target IP:** `192.168.56.104`
+
+**Command Used:**
+```bash
+nmap 192.168.56.104
+```
+
+**Results:**
+- Target host was up.
+- 23 open TCP ports were discovered.
+- 977 TCP ports were filtered (no response).
+
+**Analysis:**
+
+The scan revealed several open services, including FTP, SSH, Telnet, SMTP, HTTP, MySQL, and PostgreSQL. These services provide useful information about the target machine's network exposure.
+
+**Screenshot Evidence:**
+
+![Metasploitable Port Scan](screenshots/metasploitable-port-scan.png)
+
+**Learning Outcome:** Learned how to identify open ports and recognise services running on a target machine.
+
+---
+
+## Practical Exercise 3: Service Version Detection
+
+**Objective:** Identify the services and software versions running on Metasploitable 2.
+
+**Command Used:**
+```bash
+nmap -sV 192.168.56.104
+```
+
+**Results:**
+- Nmap identified 23 open TCP ports.
+- Several service names and software versions were detected.
+- Examples include vsftpd 2.3.4, OpenSSH 4.7p1, Apache 2.2.8, and MySQL 5.0.51a.
+- Port 1524 was identified as a Metasploitable root shell service.
+
+**Security Observations:**
+- Telnet does not encrypt communication by default.
+- Several detected software versions are old and should be reviewed for known security issues.
+- The root shell service on port 1524 represents a serious security risk in this deliberately vulnerable lab.
+
+**Analysis:**
+
+Service version detection provides more information than a basic port scan. It helps a security analyst understand what software is exposed and identify areas that may need further investigation. A detected version alone does not confirm that a system is vulnerable.
+
+**Screenshot Evidence:**
+
+![Metasploitable Service Detection](screenshots/metasploitable-service-detection.png)
+
+**Learning Outcome:** Learned how to use Nmap service detection to identify software versions and recognise potential security risks.
+
 ## Security and Authorization
 All scanning activities will be conducted against systems I own or have explicit permission to test.
 
