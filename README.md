@@ -111,6 +111,49 @@ Service version detection provides more information than a basic port scan. It h
 
 **Learning Outcome:** Learned how to use Nmap service detection to identify software versions and recognise potential security risks.
 
+## Practical Exercise 4: Selected Port Security Analysis
+
+**Objective:** Investigate five selected ports on the Metasploitable 2 virtual machine to identify exposed network services.
+
+**Target IP:** `192.168.56.104`
+
+**Command Used:**
+```bash
+nmap -p 21,23,80,3306,1524 192.168.56.104
+```
+
+**Results:**
+
+The scan identified five open TCP ports:
+
+- Port 21 – FTP
+- Port 23 – Telnet
+- Port 80 – HTTP
+- Port 1524 – Ingreslock (previously identified as a Metasploitable root shell)
+- Port 3306 – MySQL
+
+**Security Observations:**
+
+1. **FTP (Port 21):** May expose files if access permissions are weak.
+2. **Telnet (Port 23):** Does not encrypt communication by default.
+3. **HTTP (Port 80):** Does not encrypt web traffic by default.
+4. **Port 1524:** Exposes a root shell service, which is a serious security concern.
+5. **MySQL (Port 3306):** May expose database information if access controls are weak.
+
+**Analysis:**
+
+The scan showed that several services were accessible on the target machine. These services may introduce security risks if they are not properly configured and protected.
+
+An open port does not automatically mean a system is vulnerable. Further investigation is required.
+
+**Learning Outcome:**
+
+Learned how to scan selected ports, identify exposed services, and recognise potential security concerns from a security analyst's perspective.
+
+**Screenshot Evidence:**
+
+![Selected Port Security Scan](screenshots/selected-port-security-scan.png)
+
 ## Security and Authorization
 All scanning activities will be conducted against systems I own or have explicit permission to test.
 
