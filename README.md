@@ -506,6 +506,20 @@ I learned how to combine Nmap service detection and default scripts to identify 
 
 ![Final Nmap Assessment 3](screenshots/final-nmap-assessment-3.png)
 
+## Project Results
+
+Successfully completed 12 practical Nmap exercises in an isolated cybersecurity lab environment.
+
+Through this project, I gained hands-on experience in:
+
+- Discovering network hosts and identifying open ports.
+- Detecting running services and software versions.
+- Investigating common network services such as FTP, SSH, HTTP, SMB, and MySQL.
+- Identifying potential security weaknesses and misconfigurations.
+- Analysing scan results and suggesting basic security improvements.
+
+This project strengthened my understanding of network reconnaissance and provided practical experience that supports my ongoing development towards a SOC Analyst career.
+
 ## Security and Authorization
 All scanning activities will be conducted against systems I own or have explicit permission to test.
 
