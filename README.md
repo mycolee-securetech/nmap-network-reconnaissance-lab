@@ -154,6 +154,42 @@ Learned how to scan selected ports, identify exposed services, and recognise pot
 
 ![Selected Port Security Scan](screenshots/selected-port-security-scan.png)
 
+## Practical Exercise 5: FTP Anonymous Access Investigation
+
+**Objective:** Check whether the FTP service allows anonymous login on the Metasploitable 2 machine.
+
+**Target IP:** `192.168.56.104`
+
+**Command Used:**
+```bash
+nmap -p 21 --script ftp-anon 192.168.56.104
+```
+
+**Results:**
+- Port 21 was open.
+- FTP anonymous login was allowed.
+- Nmap returned FTP code 230, indicating successful anonymous login.
+
+**Security Finding:**
+
+Anonymous FTP access can expose files to users who do not have individual accounts. This may create a security risk if sensitive files are accessible.
+
+**Recommendation:**
+
+Disable anonymous FTP access unless there is a clear business requirement. Restrict access and review file permissions.
+
+**Analysis:**
+
+The investigation confirmed that the FTP server accepts anonymous login. A security analyst should investigate what files are accessible and whether the permissions create an exposure.
+
+**Learning Outcome:**
+
+Learned how to use the Nmap FTP anonymous access script to identify potentially insecure FTP configurations.
+
+**Screenshot Evidence:**
+
+![FTP Anonymous Access](screenshots/ftp-anonymous-access.png)
+
 ## Security and Authorization
 All scanning activities will be conducted against systems I own or have explicit permission to test.
 
