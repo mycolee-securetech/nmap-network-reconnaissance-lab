@@ -353,6 +353,46 @@ Learned how to identify SSH services and software versions using Nmap and recogn
 
 ![SSH Service Scan](screenshots/ssh-service-scan.png)
 
+## Practical Exercise 10: SMB Service Investigation
+
+**Objective:** Identify SMB-related services and the Samba software detected on the Metasploitable 2 machine.
+
+**Target IP:** `192.168.56.104`
+
+**Command Used:**
+```bash
+nmap -p 139,445 -sV 192.168.56.104
+```
+
+**Results:**
+- Port 139 was open and identified as `netbios-ssn`.
+- Port 445 was open and identified as `netbios-ssn`.
+- Nmap identified Samba smbd in the 3.X–4.X version range.
+- The detected workgroup was `WORKGROUP`.
+
+**Security Finding:**
+
+SMB services can expose shared files and resources if access controls are weak or misconfigured. The scan identified a Samba version range, but not an exact release, so further checks are required before assessing specific vulnerabilities.
+
+**Recommendations:**
+- Restrict SMB access to trusted systems.
+- Review shared-folder permissions.
+- Require strong authentication.
+- Keep Samba software updated.
+- Monitor unusual file-sharing activity.
+
+**Analysis:**
+
+The scan confirmed that SMB-related services were accessible on ports 139 and 445. Identifying these services helps a security analyst understand which file-sharing services are exposed. Further investigation is needed to determine which shares are accessible and what permissions apply.
+
+**Learning Outcome:**
+
+Learned how to identify SMB-related ports and Samba services using Nmap service detection and recognise potential file-sharing security risks.
+
+**Screenshot Evidence:**
+
+![SMB Service Scan](screenshots/smb-service-scan.png)
+
 ## Security and Authorization
 All scanning activities will be conducted against systems I own or have explicit permission to test.
 
