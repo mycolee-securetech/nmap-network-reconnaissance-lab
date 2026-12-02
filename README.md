@@ -190,6 +190,43 @@ Learned how to use the Nmap FTP anonymous access script to identify potentially 
 
 ![FTP Anonymous Access](screenshots/ftp-anonymous-access.png)
 
+## Practical Exercise 6: Telnet Security Investigation
+
+**Objective:** Identify the Telnet service running on the Metasploitable 2 machine and understand its security implications.
+
+**Target IP:** `192.168.56.104`
+
+**Command Used:**
+```bash
+nmap -p 23 -sV 192.168.56.104
+```
+
+**Results:**
+- Port 23 was open.
+- The detected service was Telnet.
+- The service version identification showed Linux telnetd.
+- The target operating system was identified as Linux.
+
+**Security Finding:**
+
+Telnet is an insecure remote-access protocol because it does not encrypt communication by default. Usernames, passwords and other transmitted information may be exposed to network monitoring.
+
+**Recommendation:**
+
+Disable Telnet where it is not required and use SSH for secure remote administration.
+
+**Analysis:**
+
+The scan confirmed that the Telnet service was accessible on the target machine. This is a potential security concern because unencrypted remote connections can expose sensitive information.
+
+**Learning Outcome:**
+
+Learned how to use Nmap service detection to identify Telnet and understand why encrypted remote-access protocols are important.
+
+**Screenshot Evidence:**
+
+![Telnet Security Scan](screenshots/telnet-security-scan.png)
+
 ## Security and Authorization
 All scanning activities will be conducted against systems I own or have explicit permission to test.
 
