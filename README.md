@@ -227,6 +227,46 @@ Learned how to use Nmap service detection to identify Telnet and understand why 
 
 ![Telnet Security Scan](screenshots/telnet-security-scan.png)
 
+## Practical Exercise 7: HTTP Service Investigation
+
+**Objective:** Identify the web server software and version running on the Metasploitable 2 machine.
+
+**Target IP:** `192.168.56.104`
+
+**Command Used:**
+```bash
+nmap -p 80 -sV 192.168.56.104
+```
+
+**Results:**
+- Port 80 was open.
+- The detected service was HTTP.
+- The web server was identified as Apache httpd 2.2.8.
+- The server identified itself as running on Ubuntu.
+- WebDAV support was indicated by the DAV/2 fingerprint.
+
+**Security Finding:**
+
+Apache 2.2.8 is an old software version that deserves further security review. Older software may contain known vulnerabilities and may no longer receive security updates.
+
+**Recommendation:**
+
+Upgrade unsupported web server software, apply security updates, review server configuration, and use HTTPS to protect web communications.
+
+**Analysis:**
+
+The Nmap service detection scan confirmed that an Apache web server was accessible on port 80. Identifying the web server and its version helps a security analyst investigate potential weaknesses.
+
+Detecting an old version alone does not confirm that the server is vulnerable.
+
+**Learning Outcome:**
+
+Learned how to identify HTTP services and web server versions using Nmap and recognise potential web server security concerns.
+
+**Screenshot Evidence:**
+
+![HTTP Service Scan](screenshots/http-service-scan.png)
+
 ## Security and Authorization
 All scanning activities will be conducted against systems I own or have explicit permission to test.
 
