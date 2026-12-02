@@ -18,6 +18,17 @@ The goal is to understand network reconnaissance, host discovery, port scanning,
 - Environment: VirtualBox
 - Skill Level: Beginner
 
+## Skills Demonstrated
+
+- Network reconnaissance
+- Host discovery and port scanning
+- Service and version detection
+- Basic operating system detection
+- Identifying potential security weaknesses
+- Interpreting Nmap scan results
+- Basic security recommendations
+- Technical documentation and reporting
+
 ## Practical Exercises
 1. Basic Nmap scanning
 2. Localhost scanning
