@@ -267,6 +267,48 @@ Learned how to identify HTTP services and web server versions using Nmap and rec
 
 ![HTTP Service Scan](screenshots/http-service-scan.png)
 
+## Practical Exercise 8: MySQL Database Service Investigation
+
+**Objective:** Identify the MySQL database service and its version running on the Metasploitable 2 machine.
+
+**Target IP:** `192.168.56.104`
+
+**Command Used:**
+```bash
+nmap -p 3306 -sV 192.168.56.104
+```
+
+**Results:**
+- Port 3306 was open.
+- The detected service was MySQL.
+- The identified version was MySQL 5.0.51a-3ubuntu5.
+
+**Security Finding:**
+
+MySQL 5.0 is an outdated database software version. Exposing database services to unauthorised networks can increase the risk of unauthorised access and sensitive data exposure.
+
+**Recommendation:**
+
+- Restrict database access to authorised systems.
+- Enforce strong authentication.
+- Upgrade outdated database software.
+- Monitor database login attempts.
+- Avoid exposing database services unnecessarily.
+
+**Analysis:**
+
+The scan confirmed that a MySQL database service was accessible on port 3306. Identifying the database software and version helps a security analyst investigate potential weaknesses.
+
+An open port does not automatically mean that database information is accessible.
+
+**Learning Outcome:**
+
+Learned how to identify database services and software versions using Nmap and recognise potential database security risks.
+
+**Screenshot Evidence:**
+
+![MySQL Service Scan](screenshots/mysql-service-scan.png)
+
 ## Security and Authorization
 All scanning activities will be conducted against systems I own or have explicit permission to test.
 
