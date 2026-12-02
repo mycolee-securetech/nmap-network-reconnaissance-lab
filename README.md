@@ -1,3 +1,5 @@
+<img width="2048" height="768" alt="image" src="https://github.com/user-attachments/assets/d2c07ddb-3325-4c32-aca1-c744bf7df4ac" />
+
 # Nmap Network Reconnaissance Lab
 
 ## Project Overview
